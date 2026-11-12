@@ -38,36 +38,6 @@
     ]
   },
   "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
-    "PermissionRequest": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Bash",
@@ -101,45 +71,9 @@
             "command": "~/.claude/hooks/sentry-quota-guard.sh"
           }
         ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
       }
     ],
     "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      },
-      {
-        "matcher": "^(startup|resume|clear|compact|fork)$",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash '/Users/tommy/.claude/hooks/herdr-agent-state.sh' session",
-            "timeout": 10
-          }
-        ]
-      },
       {
         "matcher": "^(startup|resume|clear|compact|fork)$",
         "hooks": [
@@ -147,46 +81,6 @@
             "type": "command",
             "command": "bash '/Users/scribble/.claude/hooks/herdr-agent-state.sh' session",
             "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
-    "StopFailure": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
           }
         ]
       }
@@ -249,13 +143,13 @@
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries prod or production as a whole word or name segment",
       "### User-specific",
       "**Primary use of Claude Code**: software development (Next.js/TypeScript frontend for accommodationforstudents.com)",
-      "**Trusted repo**: /Users/tommy/Documents/work/afs/website-front-end (this repo's working directory; the old /Users/tommy/Documents/work/website-front-end clone is deprecated) and its origin remote github.com:accommodation-for-students/website-front-end.git",
+      "**Trusted repo**: /Users/scribble/Documents/work/afs/website-front-end (this repo's working directory; the old /Users/scribble/Documents/work/website-front-end clone is deprecated) and its origin remote github.com:accommodation-for-students/website-front-end.git",
       "**Org-specific CLIs**: None configured — npx, npm, node_modules, aws, sentry-cli, and dotnet appear in usage but are generic/public tooling, not org-specific"
     ],
     "soft_deny": [
       "$defaults",
-      "Bash(git push --force*) in /Users/tommy/Documents/work/website-front-end",
-      "Bash(git push --force*) in /Users/tommy/Documents/work/afs/website-front-end",
+      "Bash(git push --force*) in /Users/scribble/Documents/work/website-front-end",
+      "Bash(git push --force*) in /Users/scribble/Documents/work/afs/website-front-end",
       "Write(pages/property/feed-redirects-prod.json)"
     ]
   }

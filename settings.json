@@ -47,36 +47,6 @@
     ]
   },
   "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
-    "PermissionRequest": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Bash",
@@ -112,14 +82,6 @@
         ]
       },
       {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      },
-      {
         "matcher": "mcp__claude_ai_Slack__.*",
         "hooks": [
           {
@@ -129,72 +91,14 @@
         ]
       }
     ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
     "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      },
       {
         "matcher": "^(startup|resume|clear|compact|fork)$",
         "hooks": [
           {
             "type": "command",
-            "command": "bash '/Users/tommy/.claude/hooks/herdr-agent-state.sh' session",
+            "command": "bash ~/.claude/hooks/herdr-agent-state.sh session",
             "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
-    "StopFailure": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/tommy/.config/iterm2/cc-status"
           }
         ]
       }
@@ -209,17 +113,36 @@
     "figma@claude-plugins-official": true
   },
   "sandbox": {
-    "network": {
-      "deniedDomains": [
-        "aws.amazon.com",
-        "*.aws.amazon.com",
-        "*.awsapps.com"
-      ]
-    },
+    "enabled": true,
     "filesystem": {
       "allowWrite": [
         "~/Library/pnpm",
         "~/Library/Caches/pnpm"
+      ]
+    },
+    "network": {
+      "allowLocalBinding": true,
+      "allowedDomains": [
+        "registry.npmjs.org",
+        "*.npmjs.org",
+        "github.com",
+        "api.github.com",
+        "raw.githubusercontent.com",
+        "objects.githubusercontent.com",
+        "*.googleapis.com",
+        "accounts.google.com",
+        "vercel.com",
+        "api.vercel.com",
+        "api.monday.com",
+        "sentry.io",
+        "*.sentry.io",
+        "*.argos-ci.com",
+        "*.mixpanel.com"
+      ],
+      "deniedDomains": [
+        "aws.amazon.com",
+        "*.aws.amazon.com",
+        "*.awsapps.com"
       ]
     },
     "credentials": {
@@ -251,15 +174,8 @@
   },
   "effortLevel": "high",
   "tui": "fullscreen",
-  "skipWorkflowUsageWarning": true,
   "theme": "auto",
   "autoMode": {
-    "soft_deny": [
-      "$defaults",
-      "Bash(git push --force*) in /Users/tommy/Documents/work/website-front-end",
-      "Bash(git push --force*) in /Users/tommy/Documents/work/afs/website-front-end",
-      "Write(pages/property/feed-redirects-prod.json)"
-    ],
     "environment": [
       "### Org-wide",
       "**Organization**: accommodation-for-students (GitHub org; single repo in scope, from origin remote github.com:accommodation-for-students/website-front-end.git)",
@@ -283,13 +199,22 @@
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries prod or production as a whole word or name segment",
       "### User-specific",
       "**Primary use of Claude Code**: software development (Next.js/TypeScript frontend for accommodationforstudents.com)",
-      "**Trusted repo**: /Users/tommy/Documents/work/afs/website-front-end (this repo's working directory; the old /Users/tommy/Documents/work/website-front-end clone is deprecated) and its origin remote github.com:accommodation-for-students/website-front-end.git",
+      "**Trusted repo**: ~/Documents/work/afs/website-front-end (this repo's working directory; the old ~/Documents/work/website-front-end clone is deprecated) and its origin remote github.com:accommodation-for-students/website-front-end.git",
       "**Org-specific CLIs**: None configured — npx, npm, node_modules, aws, sentry-cli, and dotnet appear in usage but are generic/public tooling, not org-specific"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(git push --force*) in /Users/tommy/Documents/work/website-front-end",
+      "Bash(git push --force*) in /Users/tommy/Documents/work/afs/website-front-end",
+      "Bash(git push --force*) in /Users/scribble/Documents/work/website-front-end",
+      "Bash(git push --force*) in /Users/scribble/Documents/work/afs/website-front-end",
+      "Write(pages/property/feed-redirects-prod.json)"
     ]
   },
   "modelSettings": {
     "claude-opus-5-5": {
       "autoCompactWindow": 1000000
     }
-  }
+  },
+  "skipWorkflowUsageWarning": true
 }

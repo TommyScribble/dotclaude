@@ -27,7 +27,7 @@ if [ "$STASH_COUNT" -ge 2 ] && echo "$COMMAND" | grep -qE 'git[[:space:]]+stash[
   block "never chain git stash with pop/apply in one command: on a clean tree the stash is a no-op and the pop applies and drops Tommy's kept stash. Run them as separate steps and check 'git stash list' in between."
 fi
 
-if [[ "$WORKING_DIRECTORY" == "$HOME/Documents/work/afs/"* ]] && echo "$COMMAND" | grep -qE '(^|[;&|[:space:]])npx[[:space:]]+cypress'; then
+if [ "$(id -un)" = "tommy" ] && [[ "$WORKING_DIRECTORY" == "$HOME/Documents/work/afs/"* ]] && echo "$COMMAND" | grep -qE '(^|[;&|[:space:]])npx[[:space:]]+cypress'; then
   case "$WORKING_DIRECTORY" in
     */e2e/website*|*/e2e/landlord-admin*|*/e2e/student-accounts*) ;;
     *)

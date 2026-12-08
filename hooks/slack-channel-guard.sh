@@ -1,9 +1,9 @@
 #!/bin/bash
 # Keeps the claude.ai Slack connector inside #weekly-numbers.
 # Exit 2 blocks the tool call and shows stderr to Claude.
-# Does nothing on machines without the AFS work folder.
+# Does nothing outside the work Mac (user tommy).
 
-[ -d "$HOME/Documents/work/afs" ] || exit 0
+[ "$(id -un)" = "tommy" ] || exit 0
 
 ALLOWED_CHANNEL="C0CQNCX2804"
 ALLOWED_CANVAS="F0CQLJ9TGF3"

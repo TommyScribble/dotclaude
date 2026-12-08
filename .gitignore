@@ -26,6 +26,7 @@ agent-memory/
 daemon/
 daemon.log
 daemon-auth-*
+.oauth_refresh.lock.owner
 jobs/
 tasks/
 usage-data/
@@ -57,3 +58,6 @@ skills/diagram
 
 # Hook backups
 hooks/*.bak-*
+
+# Image cache
+image-cache/

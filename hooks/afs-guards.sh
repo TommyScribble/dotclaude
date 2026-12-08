@@ -27,12 +27,12 @@ if [ "$STASH_COUNT" -ge 2 ] && echo "$COMMAND" | grep -qE 'git[[:space:]]+stash[
   block "never chain git stash with pop/apply in one command: on a clean tree the stash is a no-op and the pop applies and drops Tommy's kept stash. Run them as separate steps and check 'git stash list' in between."
 fi
 
-if echo "$COMMAND" | grep -qE '(^|[;&|[:space:]])npx[[:space:]]+cypress'; then
+if [[ "$WORKING_DIRECTORY" == "$HOME/Documents/work/afs/"* ]] && echo "$COMMAND" | grep -qE '(^|[;&|[:space:]])npx[[:space:]]+cypress'; then
   case "$WORKING_DIRECTORY" in
-    */acceptance-tests-cypress*) ;;
+    */e2e/website*|*/e2e/landlord-admin*|*/e2e/student-accounts*) ;;
     *)
-      if ! echo "$COMMAND" | grep -qE 'cd[[:space:]]+[^;&|]*acceptance-tests-cypress'; then
-        block "npx cypress outside acceptance-tests-cypress downloads the latest Cypress instead of the suite's pinned version. cd acceptance-tests-cypress first and use its npm scripts."
+      if ! echo "$COMMAND" | grep -qE 'cd[[:space:]]+[^;&|]*e2e/(website|landlord-admin|student-accounts)'; then
+        block "npx cypress outside an e2e suite folder downloads the latest Cypress instead of the suite's pinned version. cd e2e/website (or e2e/landlord-admin, e2e/student-accounts) first and use its npm scripts."
       fi
       ;;
   esac

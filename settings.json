@@ -34,7 +34,16 @@
       "Read(~/.aws/**)",
       "Read(~/.npmrc)",
       "Read(~/.netrc)",
-      "Read(~/.config/gh/hosts.yml)"
+      "Read(~/.config/gh/hosts.yml)",
+      "Bash(aws *)",
+      "Bash(aws-vault *)",
+      "Bash(cdk *)",
+      "Bash(sam *)",
+      "Bash(granted *)",
+      "WebFetch(domain:console.aws.amazon.com)",
+      "WebFetch(domain:*.console.aws.amazon.com)",
+      "WebFetch(domain:signin.aws.amazon.com)",
+      "WebFetch(domain:*.awsapps.com)"
     ]
   },
   "hooks": {
@@ -107,6 +116,15 @@
           {
             "type": "command",
             "command": "/Users/tommy/.config/iterm2/cc-status"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__claude_ai_Slack__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/slack-channel-guard.sh"
           }
         ]
       }
@@ -187,12 +205,61 @@
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "claude-md-management@claude-plugins-official": true
+    "claude-md-management@claude-plugins-official": true,
+    "figma@claude-plugins-official": true
+  },
+  "sandbox": {
+    "network": {
+      "deniedDomains": [
+        "aws.amazon.com",
+        "*.aws.amazon.com",
+        "*.awsapps.com"
+      ]
+    },
+    "filesystem": {
+      "allowWrite": [
+        "~/Library/pnpm",
+        "~/Library/Caches/pnpm"
+      ]
+    },
+    "credentials": {
+      "files": [
+        {
+          "path": "~/.aws/credentials",
+          "mode": "deny"
+        }
+      ],
+      "envVars": [
+        {
+          "name": "AWS_ACCESS_KEY_ID",
+          "mode": "deny"
+        },
+        {
+          "name": "AWS_SECRET_ACCESS_KEY",
+          "mode": "deny"
+        },
+        {
+          "name": "AWS_SESSION_TOKEN",
+          "mode": "deny"
+        },
+        {
+          "name": "AWS_PROFILE",
+          "mode": "deny"
+        }
+      ]
+    }
   },
   "effortLevel": "high",
   "tui": "fullscreen",
+  "skipWorkflowUsageWarning": true,
   "theme": "auto",
   "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(git push --force*) in /Users/tommy/Documents/work/website-front-end",
+      "Bash(git push --force*) in /Users/tommy/Documents/work/afs/website-front-end",
+      "Write(pages/property/feed-redirects-prod.json)"
+    ],
     "environment": [
       "### Org-wide",
       "**Organization**: accommodation-for-students (GitHub org; single repo in scope, from origin remote github.com:accommodation-for-students/website-front-end.git)",
@@ -218,12 +285,11 @@
       "**Primary use of Claude Code**: software development (Next.js/TypeScript frontend for accommodationforstudents.com)",
       "**Trusted repo**: /Users/tommy/Documents/work/afs/website-front-end (this repo's working directory; the old /Users/tommy/Documents/work/website-front-end clone is deprecated) and its origin remote github.com:accommodation-for-students/website-front-end.git",
       "**Org-specific CLIs**: None configured — npx, npm, node_modules, aws, sentry-cli, and dotnet appear in usage but are generic/public tooling, not org-specific"
-    ],
-    "soft_deny": [
-      "$defaults",
-      "Bash(git push --force*) in /Users/tommy/Documents/work/website-front-end",
-      "Bash(git push --force*) in /Users/tommy/Documents/work/afs/website-front-end",
-      "Write(pages/property/feed-redirects-prod.json)"
     ]
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    }
   }
 }

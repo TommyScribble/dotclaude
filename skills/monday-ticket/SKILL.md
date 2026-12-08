@@ -63,8 +63,12 @@ Never print the token, never pass it as a command argument, never write it into 
 commit. If it is missing the script says so and exits — pass that message on rather than
 inventing a workaround.
 
-Note the token itself carries full account permissions; the read/write-tickets limit is enforced
-by this script's command surface, not by the credential.
+The token is a scoped OAuth token from the private monday app `claude_code_access`
+(boards:read, boards:write, updates:read, updates:write). The token itself can act on any
+board the user can access; this script limits it to the boards in `allowedBoardIds` in
+config.json and offers no delete or archive. To use another board, add its id there. If a
+command fails on a missing scope, add it in the app and re-run the OAuth exchange; do not
+fall back to a personal token.
 
 ## What a good ticket contains
 

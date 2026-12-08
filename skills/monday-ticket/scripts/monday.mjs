@@ -16,6 +16,16 @@ const fail = (message) => {
   process.exit(1)
 }
 
+const allowedBoardIds = (config.allowedBoardIds ?? [config.boardId]).map(String)
+
+const assertBoardAllowed = (boardId) => {
+  if (!allowedBoardIds.includes(String(boardId))) {
+    fail(
+      `board ${boardId} is not in allowedBoardIds in config.json (allowed: ${allowedBoardIds.join(', ')})`
+    )
+  }
+}
+
 const keychainServices = ['monday-api-token', 'MONDAY_API_TOKEN']
 
 const readKeychain = (service) => {
@@ -80,6 +90,8 @@ const readLabels = (settings) => {
 }
 
 const describe = async (boardId) => {
+  assertBoardAllowed(boardId)
+
   const data = await request(
     `query ($ids: [ID!]) {
       boards(ids: $ids) {
@@ -111,6 +123,8 @@ const describe = async (boardId) => {
 }
 
 const list = async (boardId, limit = '25') => {
+  assertBoardAllowed(boardId)
+
   const data = await request(
     `query ($ids: [ID!], $limit: Int!) {
       boards(ids: $ids) {
@@ -147,6 +161,7 @@ const get = async (itemId) => {
       items(ids: $ids) {
         id
         name
+        board { id }
         group { title }
         column_values { id text }
         updates { id body created_at creator { name } }
@@ -158,6 +173,8 @@ const get = async (itemId) => {
   const item = data.items?.[0]
 
   if (!item) fail(`No ticket visible with id ${itemId}`)
+
+  assertBoardAllowed(item.board.id)
 
   console.log(`${item.id}: ${item.name}  [${item.group.title}]\n`)
 
@@ -177,6 +194,8 @@ const ticketUrl = (boardId, itemId) =>
   `https://accommodation-for-students-team.monday.com/boards/${boardId}/pulses/${itemId}`
 
 const create = async ({ boardId, groupId, title, bodyPath, columnsPath }) => {
+  assertBoardAllowed(boardId)
+
   const requestedColumns = columnsPath
     ? JSON.parse(readFileSync(columnsPath, 'utf8'))
     : {}
@@ -287,6 +306,8 @@ const readBody = (bodyPath) => {
 }
 
 const comment = async (itemId, bodyPath) => {
+  await boardIdOf(itemId)
+
   const body = readBody(bodyPath)
 
   await request(
@@ -299,6 +320,8 @@ const comment = async (itemId, bodyPath) => {
 
 const attach = async (updateId, filePath) => {
   if (!/^\d+$/.test(updateId)) fail(`update id must be numeric: ${updateId}`)
+
+  await boardIdOfUpdate(updateId)
 
   const form = new FormData()
   form.append(
@@ -340,7 +363,24 @@ const boardIdOf = async (itemId) => {
 
   if (!boardId) fail(`No ticket visible with id ${itemId}`)
 
+  assertBoardAllowed(boardId)
+
   return boardId
+}
+
+const boardIdOfUpdate = async (updateId) => {
+  const data = await request(
+    `query ($ids: [ID!]) {
+      updates(ids: $ids) { item_id }
+    }`,
+    { ids: [updateId] }
+  )
+
+  const itemId = data.updates?.[0]?.item_id
+
+  if (!itemId) fail(`No update visible with id ${updateId}`)
+
+  return boardIdOf(itemId)
 }
 
 const rename = async (itemId, title) => {
@@ -371,6 +411,8 @@ const attachedFileNames = async (updateId) => {
 }
 
 const editUpdate = async (updateId, bodyPath, reattachPaths) => {
+  await boardIdOfUpdate(updateId)
+
   const attached = await attachedFileNames(updateId)
   const reattachNames = reattachPaths.map((filePath) => basename(filePath))
   const missing = attached.filter((name) => !reattachNames.includes(name))

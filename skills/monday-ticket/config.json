@@ -1,5 +1,6 @@
 {
   "boardId": "1261732252",
+  "allowedBoardIds": ["1261732252", "1929649654"],
   "boardName": "Sprint Board",
   "viewId": "6307570",
   "defaultGroupId": "new_group78028",

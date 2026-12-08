@@ -49,3 +49,11 @@ skills/synced/
 state/
 policy-limits.json.*
 remote-settings.json.*
+
+# Skills owned by their installers (Plannotator installer, npx skills add)
+skills/plannotator
+skills/plannotator-*
+skills/diagram
+
+# Hook backups
+hooks/*.bak-*
